@@ -31,6 +31,7 @@ $lang = array_merge($lang, array(
 
 	'RH_TOPICTAGS_NO_TOPICS_FOR_TAG_OR'		=> 'No hay temas etiquetados con cualquiera de estas etiquetas:  %s',
 	'RH_TOPICTAGS_NO_TOPICS_FOR_TAG_AND'	=> 'No hay temas etiquetados con estas etiquetas: %s',
+	'RH_TOPICTAGS_ONE_TOPIC'				=> '1 tema',
 
 	'RH_TOPICTAGS_TAGS_INVALID'			=> 'Las siguientes etiquetas no son válidas: %s',
 
@@ -46,4 +47,7 @@ $lang = array_merge($lang, array(
 	'RH_TOPICTAGS_REMOVE_TAG'		=> 'Quitar la etiqueta %s de esta búsqueda',
 	'RH_TOPICTAGS_NARROW_BY'		=> 'Filtrar por otra etiqueta',
 	'RH_TOPICTAGS_ADD_TAG'			=> 'Requerir también la etiqueta %s',
+	'RH_TOPICTAGS_NARROW_DISABLED'	=> 'La etiqueta %s ya está en todos los temas de estos resultados, por lo que no acotaría la búsqueda',
+	'RH_TOPICTAGS_CLEAR_ALL_TAGS'	=> 'Borrar etiquetas',
+	'RH_TOPICTAGS_CLEAR_ALL_TAGS_TITLE' => 'Borrar todas las etiquetas seleccionadas',
 ));

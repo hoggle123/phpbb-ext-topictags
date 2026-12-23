@@ -3,8 +3,8 @@
 	"type": "phpbb-extension",
 	"description": "Enables tagging of topics",
 	"homepage": "https://github.com/RobertHeim/phpbb-ext-topictags",
-	"version": "3.0.0",
-	"time": "2014-05-30",
+	"version": "3.0.5",
+	"time": "2026-12-13",
 	"keywords": ["phpbb", "extension", "topic tags", "tags", "tag", "tagging", "rh"],
 	"license": "GPL-2.0",
 	"authors": [

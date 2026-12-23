@@ -150,9 +150,11 @@ class main
 		}
 
 		$this->tag_filter->set_search_context($tags, $mode, $casesensitive);
-		$this->assign_filter_ui($tags, $mode, $casesensitive);
 
 		$topics_count	= $this->tags_manager->count_topics_by_tags($tags, $mode, $casesensitive);
+
+		$this->assign_filter_ui($tags, $mode, $casesensitive, $topics_count);
+
 		if ($topics_count <= 0)
 		{
 			$this->template->assign_var('NO_TOPICS_FOR_TAG', $this->user->lang('RH_TOPICTAGS_NO_TOPICS_FOR_TAG_'.$mode,
@@ -176,8 +178,14 @@ class main
 
 			$this->user->add_lang('viewforum');
 
+			// core "VIEW_FORUM_TOPICS" has no singular form, so use a dedicated
+			// language string for exactly one result: "1 topic" instead of "1 topics"
+			$total_topics	= ($topics_count == 1)
+				? $this->user->lang('RH_TOPICTAGS_ONE_TOPIC')
+				: $this->user->lang('VIEW_FORUM_TOPICS', $topics_count);
+
 			$this->template->assign_vars(array(
-				'TOTAL_TOPICS'				=> $this->user->lang('VIEW_FORUM_TOPICS', $topics_count),
+				'TOTAL_TOPICS'				=> $total_topics,
 				'NEWEST_POST_IMG'			=> $this->user->img('icon_topic_newest', 'VIEW_NEWEST_POST'),
 				'LAST_POST_IMG'				=> $this->user->img('icon_topic_latest', 'VIEW_LATEST_POST'),
 				'REPORTED_IMG'				=> $this->user->img('icon_topic_reported', 'TOPIC_REPORTED'),
@@ -195,14 +203,21 @@ class main
 	/**
 	 * Assign selected-tag chips and a narrow-by list to the tag-results page.
 	 *
+	 * A narrow-tag whose count equals the size of the current result set is
+	 * already present on every result, so requiring it would not narrow the
+	 * results any further - it is rendered disabled (greyed out).
+	 *
 	 * @param array $tags
 	 * @param string $mode
 	 * @param bool $casesensitive
+	 * @param int $topics_count size of the current result set
 	 */
-	private function assign_filter_ui(array $tags, $mode, $casesensitive)
+	private function assign_filter_ui(array $tags, $mode, $casesensitive, $topics_count = 0)
 	{
 		$this->template->assign_var('S_RH_TOPICTAGS_REFINE', true);
 		$this->template->assign_var('S_RH_TOPICTAGS_INCLUDE_CSS', true);
+		// "clear all" goes back to the tag cloud (empty filter)
+		$this->template->assign_var('U_CLEAR_ALL_TAGS', $this->filter_route(array()));
 
 		foreach ($tags as $tag)
 		{
@@ -217,13 +232,19 @@ class main
 		$narrow = $this->tag_filter->get_cooccurring_tags($tags, $mode, $casesensitive);
 		foreach ($narrow as $row)
 		{
+			// a tag on 100% of the results cannot narrow them any further
+			$disabled	= ($topics_count > 0 && $row['count'] >= $topics_count);
+
 			$with = $tags;
 			$with[] = $row['tag'];
 			$this->template->assign_block_vars('rh_narrow_tags', array(
 				'NAME'	=> $row['tag'],
 				'COUNT'	=> $row['count'],
-				'LINK'	=> $this->filter_route($with, $mode, $casesensitive),
-				'TITLE'	=> $this->user->lang('RH_TOPICTAGS_ADD_TAG', $row['tag']),
+				'LINK'	=> $disabled ? '' : $this->filter_route($with, $mode, $casesensitive),
+				'S_DISABLED'	=> $disabled,
+				'TITLE'	=> $disabled
+					? $this->user->lang('RH_TOPICTAGS_NARROW_DISABLED', $row['tag'])
+					: $this->user->lang('RH_TOPICTAGS_ADD_TAG', $row['tag']),
 			));
 		}
 	}

@@ -33,6 +33,7 @@ $lang = array_merge($lang, array(
 	'RH_TOPICTAGS_NO_TOPICS_FOR_NO_TAG'		=> 'Please search for at least one valid tag to show topics here.',
 	'RH_TOPICTAGS_NO_TOPICS_FOR_TAG_OR'		=> 'There are no topics tagged with any of these tags: %s',
 	'RH_TOPICTAGS_NO_TOPICS_FOR_TAG_AND'	=> 'There are no topics tagged with all of these tags: %s',
+	'RH_TOPICTAGS_ONE_TOPIC'				=> '1 topic',
 
 	'RH_TOPICTAGS_TAGS_INVALID'			=> 'The following tags are invalid: %s',
 
@@ -52,4 +53,7 @@ $lang = array_merge($lang, array(
 	'RH_TOPICTAGS_REMOVE_TAG'		=> 'Remove tag %s from this search',
 	'RH_TOPICTAGS_NARROW_BY'		=> 'Narrow by another tag',
 	'RH_TOPICTAGS_ADD_TAG'			=> 'Also require tag %s',
+	'RH_TOPICTAGS_NARROW_DISABLED'	=> 'Tag %s is already on every topic in these results, so it would not narrow the search',
+	'RH_TOPICTAGS_CLEAR_ALL_TAGS'	=> 'Clear Tags',
+	'RH_TOPICTAGS_CLEAR_ALL_TAGS_TITLE' => 'Clear all selected tags',
 ));

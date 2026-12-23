@@ -9,7 +9,10 @@
 	<div class="panel rh_topictags_refine">
 		<div class="inner">
 			<!-- IF .rh_filter_tags -->
-				<p>{L_RH_TOPICTAGS_SELECTED}{L_COLON}</p>
+				<p class="rh_refine-header">
+					<span>{L_RH_TOPICTAGS_SELECTED}{L_COLON}</span>
+					<a href="{U_CLEAR_ALL_TAGS}" class="button" title="{L_RH_TOPICTAGS_CLEAR_ALL_TAGS_TITLE}"><span>{L_RH_TOPICTAGS_CLEAR_ALL_TAGS}</span> <i class="icon fa-trash fa-fw" aria-hidden="true"></i></a>
+				</p>
 				<!-- BEGIN rh_filter_tags -->
 					<span class="rh_tag rh_tag-selected"><a href="{rh_filter_tags.LINK}" title="{rh_filter_tags.TITLE}">{rh_filter_tags.NAME}<span class="rh_tag-remove" aria-hidden="true">&times;</span></a></span>
 				<!-- END rh_filter_tags -->
@@ -17,21 +20,23 @@
 			<!-- IF .rh_narrow_tags -->
 				<p>{L_RH_TOPICTAGS_NARROW_BY}{L_COLON}</p>
 				<!-- BEGIN rh_narrow_tags -->
-					<span class="rh_tag"><a href="{rh_narrow_tags.LINK}" title="{rh_narrow_tags.TITLE}">{rh_narrow_tags.NAME} <span class="rh_topictags_count">({rh_narrow_tags.COUNT})</span></a></span>
+					<!-- IF rh_narrow_tags.S_DISABLED -->
+						<span class="rh_tag rh_tag-disabled" title="{rh_narrow_tags.TITLE}">{rh_narrow_tags.NAME} <span class="rh_topictags_count">({rh_narrow_tags.COUNT})</span></span>
+					<!-- ELSE -->
+						<span class="rh_tag"><a href="{rh_narrow_tags.LINK}" title="{rh_narrow_tags.TITLE}">{rh_narrow_tags.NAME} <span class="rh_topictags_count">({rh_narrow_tags.COUNT})</span></a></span>
+					<!-- ENDIF -->
 				<!-- END rh_narrow_tags -->
 			<!-- ENDIF -->
 		</div>
 	</div>
 <!-- ENDIF -->
 
-<!-- IF .pagination -->
+<!-- IF TOTAL_TOPICS -->
 	<div class="action-bar top">
 		<div class="pagination">
 			{TOTAL_TOPICS}
 			<!-- IF .pagination -->
 				<!-- INCLUDE pagination.html -->
-			<!-- ELSE -->
-				&bull; {PAGE_NUMBER}
 			<!-- ENDIF -->
 		</div>
 	</div>
@@ -95,12 +100,13 @@
 							{L_LAST_POST} {L_POST_BY_AUTHOR} {topicrow.LAST_POST_AUTHOR_FULL} &laquo; <a href="{topicrow.U_LAST_POST}" title="{L_GOTO_LAST_POST}">{topicrow.LAST_POST_TIME}</a>
 						</div>
 						<!-- IF topicrow.REPLIES --><span class="responsive-show left-box" style="display: none;">{L_REPLIES}{L_COLON} <strong>{topicrow.REPLIES}</strong></span><!-- ENDIF -->
+						 &nbsp;
 						<!-- ENDIF -->
 
 						<div class="topic-poster responsive-hide left-box">
 							<!-- IF topicrow.S_HAS_POLL --><i class="icon fa-bar-chart fa-fw" aria-hidden="true"></i><!-- ENDIF -->
 							<!-- IF topicrow.ATTACH_ICON_IMG --><i class="icon fa-paperclip fa-fw" aria-hidden="true"></i><!-- ENDIF -->
-							{L_POST_BY_AUTHOR} {topicrow.TOPIC_AUTHOR_FULL} &raquo; {topicrow.FIRST_POST_TIME}
+							{L_POST_BY_AUTHOR} {topicrow.TOPIC_AUTHOR_FULL} &raquo; {topicrow.FIRST_POST_TIME}&nbsp;
 						</div>
 
 						<!-- IF .topicrow.pagination -->

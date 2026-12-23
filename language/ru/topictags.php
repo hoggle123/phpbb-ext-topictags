@@ -31,6 +31,7 @@ $lang = array_merge($lang, array(
 
 	'RH_TOPICTAGS_NO_TOPICS_FOR_TAG_OR'		=> 'Нет тем ни с одним из этих тегов: %s',
 	'RH_TOPICTAGS_NO_TOPICS_FOR_TAG_AND'	=> 'Нет тем с этими тегами: %s',
+	'RH_TOPICTAGS_ONE_TOPIC'				=> '1 тема',
 
 	'RH_TOPICTAGS_TAGS_INVALID'			=> 'Следующие теги неправильные: %s',
 
@@ -46,4 +47,7 @@ $lang = array_merge($lang, array(
 	'RH_TOPICTAGS_REMOVE_TAG'		=> 'Убрать тег %s из поиска',
 	'RH_TOPICTAGS_NARROW_BY'		=> 'Уточнить другим тегом',
 	'RH_TOPICTAGS_ADD_TAG'			=> 'Также требовать тег %s',
+	'RH_TOPICTAGS_NARROW_DISABLED'	=> 'Тег %s уже есть у всех тем в этих результатах, поэтому он не может сузить поиск',
+	'RH_TOPICTAGS_CLEAR_ALL_TAGS'	=> 'Очистить теги',
+	'RH_TOPICTAGS_CLEAR_ALL_TAGS_TITLE' => 'Удалить все выбранные теги',
 ));

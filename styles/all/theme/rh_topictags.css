@@ -72,6 +72,20 @@ tags-input .tags .tag-item:hover,
 	border-color: #105289 !important;
 }
 
+/* A narrow-by tag that is present on 100% of the results cannot narrow them
+   any further: show it greyed out and non-clickable (no <a> in markup). */
+.rh_tag.rh_tag-disabled,
+.rh_tag.rh_tag-disabled a {
+	background-color: #d9d9d9 !important;
+	color: #8f8f8f !important;
+	border-color: #c4c4c4 !important;
+	cursor: not-allowed !important;
+}
+
+.rh_tag.rh_tag-disabled .rh_topictags_count {
+	color: #8f8f8f !important;
+}
+
 .rh_tag-remove {
 	display: inline-block;
 	margin-left: 0.4em;
@@ -96,6 +110,22 @@ tags-input .tags .tag-item:hover,
 
 .rh_topictags_refine p {
 	margin: 0.4em 0;
+}
+
+/* header row: label left, "clear all tags" button right */
+.rh_topictags_refine .rh_refine-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.5em;
+}
+
+/* "Clear Tags" button: icon right of the text, small gap via markup space
+   (same structure as the standard "New Topic" button),
+   equal side padding of ~0.5em. */
+.rh_topictags_refine .rh_refine-header .button {
+	padding-left: 0.5em;
+	padding-right: 0.5em;
 }
 
 .rh_topictags_row {
@@ -142,6 +172,21 @@ html[data-theme="dark"] .rh_tag-selected a,
 	background-color: #5aa0d6 !important;
 	color: #0d1b26 !important;
 	border-color: #5aa0d6 !important;
+}
+
+html[data-theme="dark"] .rh_tag.rh_tag-disabled,
+html[data-theme="dark"] .rh_tag.rh_tag-disabled a,
+[data-theme="dark"] .rh_tag.rh_tag-disabled,
+[data-theme="dark"] .rh_tag.rh_tag-disabled a {
+	background-color: #232323 !important;
+	color: #777777 !important;
+	border-color: #454545 !important;
+	cursor: not-allowed !important;
+}
+
+html[data-theme="dark"] .rh_tag.rh_tag-disabled .rh_topictags_count,
+[data-theme="dark"] .rh_tag.rh_tag-disabled .rh_topictags_count {
+	color: #777777 !important;
 }
 
 html[data-theme="dark"] .rh_topictags_count,

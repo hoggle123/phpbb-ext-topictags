@@ -30,8 +30,9 @@ $lang = array_merge($lang, array(
 	'RH_TOPICTAGS_SEARCH_IGNORED_TAGS'	=> 'Les balises suivantes ont été ignorées parce qu\'elles ne sont pas valides : %s',
 
 	'RH_TOPICTAGS_NO_TOPICS_FOR_NO_TAG'		=> 'Chercher au moins une balise valide à montrer ici.',
-	'RH_TOPICTAGS_NO_TOPICS_FOR_TAG_OR'		=> 'Il n\'existe pas de sujets comportant l\'une quelconque des balises suivantes : %s',
-	'RH_TOPICTAGS_NO_TOPICS_FOR_TAG_AND'	=> 'Il n\'existe pas de sujets comportant toutes les balises suivantes : %s',
+	'RH_TOPICTAGS_NO_TOPICS_FOR_TAG_OR'		=> 'Il n\'existe pas de sujets comportant l\'une quelconque des balises suivantes : %s',
+	'RH_TOPICTAGS_NO_TOPICS_FOR_TAG_AND'	=> 'Il n\'existe pas de sujets comportant toutes les balises suivantes : %s',
+	'RH_TOPICTAGS_ONE_TOPIC'				=> '1 sujet',
 
 	'RH_TOPICTAGS_TAGS_INVALID'			=> 'Les balises suivantes ne sont pas valides : %s',
 
@@ -51,4 +52,7 @@ $lang = array_merge($lang, array(
 	'RH_TOPICTAGS_REMOVE_TAG'		=> 'Retirer la balise %s de cette recherche',
 	'RH_TOPICTAGS_NARROW_BY'		=> 'Affiner avec une autre balise',
 	'RH_TOPICTAGS_ADD_TAG'			=> 'Exiger aussi la balise %s',
+	'RH_TOPICTAGS_NARROW_DISABLED'	=> 'La balise %s est déjà sur tous les sujets de ces résultats, elle ne restreindrait donc pas la recherche',
+	'RH_TOPICTAGS_CLEAR_ALL_TAGS'	=> 'Effacer les balises',
+	'RH_TOPICTAGS_CLEAR_ALL_TAGS_TITLE' => 'Effacer toutes les balises sélectionnées',
 ));
