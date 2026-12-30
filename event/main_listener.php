@@ -33,6 +33,7 @@ class main_listener implements EventSubscriberInterface
 			'core.viewforum_modify_topicrow'                 => 'viewforum_modify_topicrow',
 			'robertheim.topictags.viewforum_modify_topicrow' => 'viewforum_modify_topicrow',
 			'core.viewtopic_assign_template_vars_before'     => 'viewtopic_assign_template_vars_before',
+			'core.search_modify_tpl_ary'                     => 'search_modify_tpl_ary',
 			'core.submit_post_end'                           => 'submit_post_end',
 			'core.delete_topics_before_query'                => 'delete_topics_before_query',
 		);
@@ -400,6 +401,60 @@ class main_listener implements EventSubscriberInterface
 					'META'				=> '<meta name="keywords" content="' . join(', ', $tags) . '">',
 				));
 				$this->template->assign_var('S_RH_TOPICTAGS_INCLUDE_CSS', true);
+			}
+		}
+	}
+
+	/**
+	 * Event: core.search_modify_tpl_ary
+	 *
+	 * Add the tags of a topic to the search-result row (topic view) for the
+	 * built-in "Active Topics" search and for keyword searches in topics mode.
+	 * Post lists ("Posts" mode) and all other search types are left unchanged.
+	 *
+	 * @param $event
+	 */
+	public function search_modify_tpl_ary($event)
+	{
+		if (!$this->config[prefixes::CONFIG . '_display_tags_in_viewforum'])
+		{
+			return;
+		}
+
+		$data = $event->get_data();
+
+		// tags belong to topics: only enhance the topic list,
+		// never the post list of a keyword search
+		if ($data['show_results'] !== 'topics')
+		{
+			return;
+		}
+
+		// restrict the enhancement to the "Active Topics" search (search_id=active_topics)
+		// and to plain keyword searches (no search_id, but keywords given)
+		$search_id = $this->request->variable('search_id', '');
+		$keywords = trim($this->request->variable('keywords', '', true));
+		if (!($search_id === 'active_topics' || ($search_id === '' && $keywords !== '')))
+		{
+			return;
+		}
+
+		$topic_id = (int) $data['row']['topic_id'];
+		$forum_id = (int) $data['row']['forum_id'];
+
+		if ($this->tags_manager->is_tagging_enabled_in_forum($forum_id))
+		{
+			$tags = $this->tags_manager->get_assigned_tags($topic_id);
+			if (!empty($tags))
+			{
+				$this->assign_tags_to_template('rh_tags_tmp', $tags);
+				$this->template->assign_var('S_RH_TOPICTAGS_INCLUDE_CSS', true);
+				$rendered_tags = $this->template->assign_display('@robertheim_topictags/small_tag.html');
+				$this->template->destroy_block_vars('rh_tags_tmp');
+
+				$data['tpl_ary']['RH_TOPICTAGS_TAGS'] = $rendered_tags;
+
+				$event->set_data($data);
 			}
 		}
 	}
